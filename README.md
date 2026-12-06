@@ -4,10 +4,12 @@ Can a successor use a scientific notebook to reconstruct an experiment and make 
 
 Douglas C. Youvan and ChatGPT, December 6, 2026. This deposit contains two small experiments on one computer. The instrument measures the time required to search for an absent integer in collections of different sizes. All reported timings are real measurements. Both experiments commit predictions before measuring the reserved sizes.
 
+**[Download the complete experiments, notebooks and raw records](Scientific_Seed_Succession.zip)**
+
 ## Two ways to inherit an experiment
 
-1. **Executable handoff.** After a three-second timer, the first investigator measured a case with nearly constant lookup time. It passed its program and notebook to a fresh process, then exited. The successor used that procedure on a different collection and found approximately proportional growth. [Protocol and original run](executable-handoff/README.md)
-2. **Notebook-only handoff.** A fresh AI investigator received the first investigator’s original notebook, a measurement interface, and a new case. It wrote a new program, compared candidate models using 80 training measurements, and selected square-root growth. The operator collected the two held-out measurements after the investigator had exited. [Protocol and original run](notebook-handoff/README.md)
+1. **Executable handoff.** After a three-second timer, the first investigator measured a case with nearly constant lookup time. It passed its program and notebook to a fresh process, then exited. The successor used that procedure on a different collection and found approximately proportional growth.
+2. **Notebook-only handoff.** A fresh AI investigator received the first investigator’s original notebook, a measurement interface, and a new case. It wrote a new program, compared candidate models using 80 training measurements, and selected square-root growth. The operator collected the two held-out measurements after the investigator had exited.
 
 | Notebook-only trial | Predicted time per lookup | Observed median | Absolute error |
 | ---: | ---: | ---: | ---: |
@@ -16,17 +18,21 @@ Douglas C. Youvan and ChatGPT, December 6, 2026. This deposit contains two small
 
 The undisclosed implementation put the integers into about √n buckets and searched one bucket. The founder’s notebook contained a single nearly flat result. The new investigator used its prior training to design its analysis. The notebook’s independent contribution is unknown because the study had no no-notebook control. Both forecasts test the same mechanism. A software timer on a powered host supplied the wake-up signal.
 
-## Inspect the evidence
+## Inside the archive
 
-- [The notebook inherited by the new investigator](notebook-handoff/history.json)
-- [The new investigator’s program](notebook-handoff/investigator.py)
-- [Predictions as committed](notebook-handoff/recorded/commit.json)
-- [All training and held-out measurements, with scores](notebook-handoff/recorded/observations.json)
-- [Founder and executable-successor measurements](executable-handoff/observed-run.json)
+| Path | Contents |
+| --- | --- |
+| `executable-handoff/` | Original two-generation program, protocol and measurements |
+| `notebook-handoff/history.json` | The original notebook received by the fresh investigator |
+| `notebook-handoff/investigator.py` | The new program written from the notebook and laboratory interface |
+| `notebook-handoff/recorded/` | Timestamped prospective predictions, all measurements and scores |
+| `verify.py` | Integrity and scoring checks for the preserved experiment |
+
+Archive SHA-256: `64ed62a4fae782abfb3ea1c842a3e10f75f7a20e17cac790778fad1db5b1d75a`
 
 ## Reproduce
 
-Use Python 3.10 or newer and its standard library. Run these commands from the repository root:
+Use Python 3.10 or newer and its standard library. Extract the archive, then run these commands from its top-level directory:
 
 ```sh
 python verify.py
